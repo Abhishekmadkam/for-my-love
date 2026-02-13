@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhishek & Bhairavi · forever Valentine</title>
+  <!-- Bootstrap only for minimal grid & buttons, but we override heavily -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* ----- RESET & GLOBAL CLASSIC ROMANCE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fce4e9;  /* soft vintage rose */
+      font-family: 'Georgia', 'Times New Roman', 'Segoe UI', serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== LOADER – classic film fade ===== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #b2224b;  /* deep crimson */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      color: #fff6e5;
+      font-size: 3.2rem;
+      letter-spacing: 6px;
+      text-shadow: 6px 6px 0 #4a001f;
+      transition: opacity 1.8s cubic-bezier(0.87, 0, 0.13, 1);
+      font-family: 'Georgia', serif;
+    }
+    #loader span {
+      font-size: 7rem;
+      animation: heartbeat 1s infinite;
+      display: block;
+      line-height: 1.2;
+    }
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.3); }
+      35% { transform: scale(1); }
+      45% { transform: scale(1.2); }
+      55% { transform: scale(1); }
+      100% { transform: scale(1); }
+    }
+    .loader-sub {
+      font-size: 1.8rem;
+      border-top: 3px solid #fcd5ce;
+      padding-top: 20px;
+      margin-top: 20px;
+      font-style: italic;
+    }
+
+    /* ===== FLOATING CLASSIC HEARTS (vintage) ===== */
+    .heart-vintage {
+      position: fixed;
+      color: #d43f6b;
+      font-size: 1.8rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 500;
+      opacity: 0.5;
+      animation: rise 10s linear infinite;
+      filter: drop-shadow(0 0 5px #ffb7c5);
+    }
+    @keyframes rise {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0.5; }
+      100% { transform: translateY(-20vh) rotate(20deg); opacity: 0; }
+    }
+
+    /* ===== FIXED: Gentle Pulse Animation ===== */
+    @keyframes gentlePulse {
+      0% { 
+        opacity: 0.8; 
+        text-shadow: 0 0 5px #ffb6c1;
+      }
+      50% { 
+        opacity: 1; 
+        text-shadow: 0 0 20px #ff69b4, 0 0 30px #ff1493;
+      }
+      100% { 
+        opacity: 0.8; 
+        text-shadow: 0 0 5px #ffb6c1;
+      }
+    }
+
+    /* Apply gentlePulse to subtitle */
+    .fst-italic {
+      animation: gentlePulse 3s infinite ease-in-out !important;
+    }
+
+    /* ===== ELEGANT SECTIONS (classic cameo) ===== */
+    .section {
+      background: rgba(255, 250, 245, 0.75);
+      backdrop-filter: blur(6px);
+      border-radius: 80px 20px 80px 20px;
+      border: 2px solid #fff0f0;
+      box-shadow: 0 40px 35px -25px rgba(150, 30, 70, 0.4);
+      padding: 3rem 2rem;
+      margin: 3rem auto;
+      max-width: 1000px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .section:hover {
+      transform: scale(1.01) translateY(-5px);
+      box-shadow: 0 50px 45px -20px rgba(150, 30, 70, 0.6);
+    }
+
+    h1 {
+      font-size: 4.2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #9e1e4a, #601434);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 6px 10px 20px #fec5d2;
+      font-family: 'Times New Roman', serif;
+      animation: gentleGlow 3s infinite alternate;
+    }
+    @keyframes gentleGlow {
+      0% { text-shadow: 6px 10px 20px #fec5d2; }
+      100% { text-shadow: 12px 15px 30px #ffa5b9; }
+    }
+
+    h2 {
+      font-family: 'Georgia', serif;
+      font-weight: 600;
+      border-bottom: 4px double #d16282;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      color: #83264b;
+      font-size: 2.7rem;
+      transition: letter-spacing 0.3s;
+    }
+    h2:hover {
+      letter-spacing: 4px;
+    }
+
+    /* ===== GALLERY timeless ===== */
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+    .gallery img {
+      width: 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 50% 20% 50% 20%;
+      border: 8px solid white;
+      box-shadow: 0 30px 30px -15px #b03e60;
+      transition: 0.4s;
+      animation: softFloat 6s infinite ease-in-out;
+    }
+    .gallery img:nth-child(1) { animation-delay: 0s; }
+    .gallery img:nth-child(2) { animation-delay: 1s; }
+    .gallery img:nth-child(3) { animation-delay: 2s; }
+    @keyframes softFloat {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+    .gallery img:hover {
+      transform: scale(1.05) rotate(2deg);
+      border-radius: 30% 50% 30% 50%;
+    }
+
+    /* ===== LOVE LETTER (elegant typewriter) ===== */
+    #letter {
+      background: #fffaf2;
+      border: 6px double #df98af;
+      padding: 2.5rem;
+      font-size: 1.8rem;
+      white-space: pre-line;
+      font-family: 'Courier New', monospace;
+      color: #4f1e32;
+      border-radius: 70px 10px 70px 10px;
+      box-shadow: inset 0 0 40px #ffe2e2;
+      min-height: 250px;
+      line-height: 1.6;
+      transition: box-shadow 0.5s;
+    }
+    #letter:not(:empty) {
+      box-shadow: inset 0 0 60px #ffb6c1, 0 10px 25px rgba(180, 50, 80, 0.3);
+    }
+
+    /* ===== SCRATCH CARD – fully reimagined, reveals hidden message ===== */
+    .scratch-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #scratchCanvas {
+      width: 100%;
+      max-width: 450px;
+      height: auto;
+      border-radius: 60px 20px 60px 20px;
+      border: 6px solid #ffe6ed;
+      box-shadow: 0 25px 30px -8px #ba4f73;
+      background: #ddd; /* fallback */
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="30" viewBox="0 0 24 30"><circle cx="12" cy="12" r="10" fill="white" stroke="%23b03e60" stroke-width="2"/></svg>') 12 12, grabbing;
+      transition: transform 0.2s;
+    }
+    #scratchCanvas:active {
+      transform: scale(0.99);
+    }
+    .scratch-hint {
+      font-size: 1.7rem;
+      margin: 15px;
+      font-style: italic;
+      color: #882d52;
+      animation: hintPulse 2s infinite;
+    }
+    @keyframes hintPulse {
+      0% { opacity: 0.7; }
+      50% { opacity: 1; transform: scale(1.02); }
+      100% { opacity: 0.7; }
+    }
+    .secret-message {
+      font-size: 2rem;
+      background: #ffddea;
+      padding: 20px 40px;
+      border-radius: 50px;
+      border: 5px solid white;
+      color: #a13359;
+      font-weight: bold;
+      letter-spacing: 2px;
+      transition: opacity 0.5s, transform 0.5s;
+      transform: scale(0.95);
+    }
+    .secret-message[style*="opacity: 1"] {
+      transform: scale(1);
+      animation: secretGlow 1.5s infinite alternate;
+    }
+    @keyframes secretGlow {
+      0% { box-shadow: 0 0 10px #ffb3c6; }
+      100% { box-shadow: 0 0 30px #ff7aa3; }
+    }
+
+    /* ===== SURPRISE GIFT (countdown + confetti) ===== */
+    #surprise {
+      display: none;
+      background: #ffe7ed;
+      font-size: 2.8rem;
+      font-family: 'Georgia', serif;
+      padding: 50px 20px;
+      border-radius: 130px 20px 130px 20px;
+      border: 10px solid white;
+      box-shadow: 0 0 80px #ffa5c3;
+      color: #8b274e;
+      margin-top: 30px;
+      animation: surprisePop 0.8s;
+    }
+    @keyframes surprisePop {
+      0% { transform: scale(0.5); opacity: 0; }
+      80% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    #countdown {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #b32e5c;
+      background: #fff1f3;
+      display: inline-block;
+      padding: 15px 60px;
+      border-radius: 60px;
+      animation: countdownPulse 1s infinite;
+    }
+    @keyframes countdownPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); background: #ffe0e5; }
+      100% { transform: scale(1); }
+    }
+
+    /* ===== LOVE METER ANIMATION ===== */
+    #result {
+      font-size: 4rem;
+      background: #ffccd9;
+      border-radius: 80px;
+      padding: 10px 40px;
+      display: inline-block;
+      border: 5px solid white;
+      color: #95284f;
+      transition: all 0.5s;
+      animation: resultBreath 3s infinite;
+    }
+    @keyframes resultBreath {
+      0% { box-shadow: 0 0 10px #ffa5b9; }
+      50% { box-shadow: 0 0 30px #ff7c9c; transform: scale(1.02); }
+      100% { box-shadow: 0 0 10px #ffa5b9; }
+    }
+
+    /* ===== CONFETTI CLASSIC ===== */
+    .confetti-classic {
+      position: fixed;
+      width: 15px;
+      height: 25px;
+      background: #ff97b7;
+      top: -20px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: drop 3.5s linear forwards;
+    }
+    @keyframes drop {
+      to { transform: translateY(120vh) rotate(720deg); opacity: 0.2; }
+    }
+
+    /* ===== BUTTONS (vintage) with more animation ===== */
+    .btn {
+      background: #c54f73;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      padding: 15px 40px;
+      border-radius: 50px !important;
+      box-shadow: 0 10px 0 #732a44, 0 6px 25px #ffb6c1;
+      transition: 0.15s;
+      font-family: 'Georgia', serif;
+      font-weight: normal;
+      border: 2px solid #ffeef2;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.4s, height 0.4s;
+    }
+    .btn:hover::after {
+      width: 300px;
+      height: 300px;
+    }
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 0 #732a44, 0 10px 25px #ffa5b9;
+      background: #d46488;
+    }
+    .btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 5px 0 #732a44;
+    }
+
+    /* ===== FORM INPUTS with gentle animation ===== */
+    .form-control {
+      transition: all 0.3s;
+      border-width: 3px !important;
+    }
+    .form-control:focus {
+      transform: scale(1.02);
+      border-color: #d16282 !important;
+      box-shadow: 0 0 20px #feb6c9;
+    }
+
+    /* ===== PAGE ENTRANCE FADE ===== */
+    .container {
+      animation: pageFadeIn 2s;
+    }
+    @keyframes pageFadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* Additional animations for more life */
+    .fs-2.fst-italic {
+      animation: gentlePulse 3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+<!-- CLASSIC LOADER (fades after story) -->
+<div id="loader">
+  <span>❤️</span>
+  ABHISHEK  ✦  BHAIRAVI
+  <div class="loader-sub">a love story begins...</div>
+</div>
+
+<div class="container py-5">
+
+  <!-- MAIN TITLE -->
+  <div class="section text-center">
+    <h1>Abhishek ❤️ Bhairavi</h1>
+    <p class="fs-2 fst-italic" style="color:#79203f; animation: gentlePulse 4s infinite;">— together since the first message —</p>
+  </div>
+
+
+  <!-- HOW WE MET + FAVOURITE MEMORIES (classic side by side) -->
+  <div class="section">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h2>🌹 how we met</h2>
+        <p class="fs-3">College library. Instagram like. <br> A DM that changed everything.</p>
+        <p class="fs-5">“hey, nice profile” – and the rest is forever.</p>
+      </div>
+      <div class="col-md-6">
+        <h2>📖 favourite memories</h2>
+        <p class="fs-4">2am calls, silly reels, first meet, <br> the way you laugh at my jokes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHOTO GALLERY (classic frames) -->
+  <div class="section">
+    <h2 class="text-center">✦ My polaroids ✦</h2>
+    <div class="gallery">
+      <img src="img1.jpeg" alt="memory 1">
+      <img src="img2.jpeg" alt="memory 2">
+      <img src="img3.jpeg" alt="memory 3">
+    </div>
+    
+
+  <!-- FUTURE DREAMS -->
+  <div class="section text-center">
+    <h2>✨ future dreams</h2>
+    <p class="fs-2">travel the world, build a home, <br> grow old together — hand in hand.</p>
+    <p class="fs-4">Abhishek & Bhairavi, forever chapter.</p>
+  </div>
+
+  <!-- LOVE LETTER (typewriter + music) -->
+  <div class="section">
+    <h2>💌 love letter (click to open)</h2>
+    <button class="btn" onclick="startLoveLetter()">📜 open letter & music</button>
+    <div id="letter" class="mt-4"></div>
+  </div>
+
+  <!-- LOVE METER (personalised) -->
+  <div class="section">
+    <h2>❤️‍🔥 classic love meter</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <input id="name1" class="form-control form-control-lg border-4" style="border-color:#e6a0b5;" placeholder="Abhishek" value="Abhishek">
+      </div>
+      <div class="col-md-6">
+        <input id="name2" class="form-control form-control-lg border-4" style="border-color:#e6a0b5;" placeholder="Bhairavi" value="Bhairavi">
+      </div>
+    </div>
+    <button class="btn mt-4" onclick="loveMeter()">❤️ check eternal love</button>
+    <h3 id="result" class="mt-5">❤️ 100%</h3>
+  </div>
+
+  <!-- SCRATCH CARD (fully functional, reveals message when fully scratched) -->
+  <div class="section">
+    <h2>🎴 scratch to reveal secret</h2>
+    <div class="scratch-container">
+      <canvas id="scratchCanvas" width="400" height="120"></canvas>
+      <div id="scratchSecretMessage" class="secret-message" style="opacity:0; transition:0.5s;">💝 You're my forever, Bhairavi</div>
+      <p class="scratch-hint">scratch entire area → secret appears</p>
+    </div>
+  </div>
+
+  <!-- GIFT + COUNTDOWN + CONFETTI EXTRAVAGANZA -->
+  <div class="section">
+    <h2>🎁 valentine gift</h2>
+    <button class="btn" onclick="showGift()">🌟 open your present</button>
+    <div id="countdown" class="my-4"></div>
+    <div id="surprise">
+      <p>💖 Happy Valentine's Day Bhairavi 💖</p>
+      <p>you are my happiness, my home</p>
+      <p>— forever Abhishek</p>
+    </div>
+  </div>
+
+  <div class="text-center mt-5" style="color:#ad5272;">eternally crafted by Abhishek, for Bhairavi</div>
+</div>
+
+<!-- background audio (hidden) -->
+<audio id="bgMusic" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+  (function() {
+    // ---- LOADER FADE OUT ----
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 1800);
+      }
+    }, 2500); // 2.5 sec show
+
+    // ---- FLOATING HEARTS (classic) ----
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.className = 'heart-vintage';
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + '%';
+      heart.style.animationDuration = (Math.random() * 7 + 7) + 's';
+      heart.style.fontSize = (Math.random() * 35 + 20) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }, 350);
+
+    // ---- SCRATCH CARD MAGIC (reveal when more than 50% scratched) ----
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const secretDiv = document.getElementById('scratchSecretMessage');
+
+    // draw vintage scratch layer (pattern)
+    ctx.fillStyle = '#b2909e';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // add some stripes
+    ctx.fillStyle = '#9d7b8a';
+    for (let i=0; i<canvas.width; i+=30) {
+      ctx.fillRect(i, 0, 15, canvas.height);
+    }
+    ctx.font = 'bold 24px "Georgia", cursive';
+    ctx.fillStyle = '#edd1d1';
+    ctx.fillText('scratch me', 120, 70);
+    ctx.fillStyle = '#c9a5b5';
+    ctx.font = '18px "Courier New"';
+    ctx.fillText('❤️', 200, 100);
+
+    let scratchedPixels = 0;
+    const totalPixels = canvas.width * canvas.height;
+    const threshold = 0.45; // 45% scratched triggers reveal
+
+    // update reveal based on scratched percentage
+    function checkScratchPercent() {
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      let cleared = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        // if alpha is transparent (or r+g+b near white) -> scratched away
+        if (data[i+3] < 10 || (data[i] > 240 && data[i+1] > 240 && data[i+2] > 240)) cleared++;
+      }
+      const percent = cleared / (canvas.width * canvas.height);
+      if (percent > threshold) {
+        secretDiv.style.opacity = '1';
+      } else {
+        secretDiv.style.opacity = '0';
+      }
+    }
+
+    // scratching functionality (mouse + touch)
+    let isScratching = false;
+    function scratch(x, y) {
+      if (!isScratching) return;
+      ctx.globalCompositeOperation = 'destination-out'; // erase mode
+      ctx.beginPath();
+      ctx.arc(x, y, 22, 0, Math.PI * 2); // large soft brush
+      ctx.fillStyle = 'rgba(0,0,0,1)';
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over'; // reset
+      checkScratchPercent();
+    }
+
+    canvas.addEventListener('mousedown', (e) => {
+      isScratching = true;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+      scratch(x, y);
+      e.preventDefault();
+    });
+    canvas.addEventListener('mousemove', (e) => {
+      if (!isScratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+      scratch(x, y);
+      e.preventDefault();
+    });
+    canvas.addEventListener('mouseup', () => isScratching = false);
+    canvas.addEventListener('mouseleave', () => isScratching = false);
+
+    // touch events
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      isScratching = true;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (touch.clientX - rect.left) * scaleX;
+      const y = (touch.clientY - rect.top) * scaleY;
+      scratch(x, y);
+    });
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      if (!isScratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches[0];
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (touch.clientX - rect.left) * scaleX;
+      const y = (touch.clientY - rect.top) * scaleY;
+      scratch(x, y);
+    });
+    canvas.addEventListener('touchend', () => isScratching = false);
+    canvas.addEventListener('touchcancel', () => isScratching = false);
+  })();
+
+  // ---------- LOVE LETTER typewriter + music ----------
+  function startLoveLetter() {
+    const music = document.getElementById('bgMusic');
+    music.play().catch(e => console.log('autoplay blocked but fine'));
+
+    const letterEl = document.getElementById('letter');
+    const fullText = `My dearest Bhairavi,\n\nFrom the first DM to every goodnight,\nyou've become my favourite thought.\nWith you, even silence feels like poetry.\nI cherish you, today and always.\n\nYours,\nAbhishek 💌`;
+
+    letterEl.innerHTML = '';
+    let i = 0;
+    function typeNext() {
+      if (i < fullText.length) {
+        letterEl.innerHTML += fullText.charAt(i);
+        i++;
+        setTimeout(typeNext, 70);
+      }
+    }
+    typeNext();
+  }
+
+  // ---------- LOVE METER (always high, with gentle variation) ----------
+  function loveMeter() {
+    const name1 = document.getElementById('name1').value || 'Abhishek';
+    const name2 = document.getElementById('name2').value || 'Bhairavi';
+    let sum = 0;
+    for (let i=0; i<name1.length; i++) sum += name1.charCodeAt(i);
+    for (let i=0; i<name2.length; i++) sum += name2.charCodeAt(i);
+    let percent = 92 + (sum % 9); // 92-100%
+    if (percent > 100) percent = 100;
+    document.getElementById('result').innerHTML = `❤️ ${percent}% eternal`;
+    // Add a little pop animation
+    document.getElementById('result').style.transform = 'scale(1.1)';
+    setTimeout(() => document.getElementById('result').style.transform = 'scale(1)', 200);
+  }
+
+  // ---------- GIFT with countdown and CONFETTI ----------
+  function showGift() {
+    const surpriseDiv = document.getElementById('surprise');
+    surpriseDiv.style.display = 'none';
+    let count = 3;
+    const cd = document.getElementById('countdown');
+    cd.innerHTML = `✨ ${count} ✨`;
+
+    const timer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        cd.innerHTML = `✨ ${count} ✨`;
+      } else {
+        clearInterval(timer);
+        cd.innerHTML = '💥 OPEN NOW 💥';
+        surpriseDiv.style.display = 'block';
+        // CONFETTI CLASSIC STORM
+        for (let i=0; i<150; i++) {
+          createConfettiPiece();
+        }
+      }
+    }, 900);
+  }
+
+  function createConfettiPiece() {
+    const conf = document.createElement('div');
+    conf.className = 'confetti-classic';
+    conf.style.left = Math.random() * 100 + '%';
+    conf.style.background = ['#ffb3ba','#ffdfba','#ffffba','#baffc9','#bae1ff'][Math.floor(Math.random()*5)];
+    conf.style.width = (Math.random() * 22 + 10) + 'px';
+    conf.style.height = (Math.random() * 28 + 12) + 'px';
+    conf.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+    document.body.appendChild(conf);
+    setTimeout(() => conf.remove(), 4000);
+  }
+
+  // initial love meter call
+  window.onload = function() {
+    loveMeter();
+  };
+</script>
+
+<!-- audio element (hidden but there) -->
+<audio id="bgMusic" loop style="display:none">
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+</body>
+</html>
